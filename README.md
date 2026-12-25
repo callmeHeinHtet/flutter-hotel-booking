@@ -1,171 +1,50 @@
-# Hotel Booking App
+# STAY/ · Flutter hotel booking
 
-A luxury-themed Flutter application for hotel bookings with dark UI and premium design.
+A guest app for exploring rooms, reviewing a stay and checking in. The booking model keeps the room price, discounts, fees and final amount together as a reservation moves through its lifecycle.
 
-## Live Demo
+[Try STAY/](https://hotelbooking-95a05.web.app/) · [Open the original prototype](https://callmeheinhtet.github.io/hotelbookingtesting/) · [About the developer](https://heinhtetsoe.cc/)
 
-**[View Demo](https://callmeHeinHtet.github.io/hotelbookingtesting)**
+| STAY/ showcase | Original Flutter prototype |
+| :---: | :---: |
+| [<img src="screenshots/stay.png" height="350" alt="STAY/ sign-up screen with email and password fields on cream paper">](https://hotelbooking-95a05.web.app/) | [<img src="screenshots/prototype.png" height="350" alt="Original Create Account screen with a dark background and lime accents">](https://callmeheinhtet.github.io/hotelbookingtesting/) |
 
-### View as Mobile App
+This repository contains the **original dark prototype**. The light STAY/ redesign shown in my portfolio runs separately on Firebase Hosting. The screenshots compare the sign-up forms. Open either demo on a phone or use a narrow browser window to see the mobile layout.
 
-To experience the app in phone layout:
+**Demo only.** [Payment processing](lib/services/payment_service.dart) simulates a transaction. Use fictional details and never enter real card data.
 
-1. Open the demo link in **Chrome** or **Edge**
-2. Press `F12` to open Developer Tools
-3. Click the **Toggle Device Toolbar** button (or press `Ctrl + Shift + M`)
-4. Select a phone device from the dropdown (iPhone 14, Pixel 7, etc.)
-5. Refresh the page (`F5`)
+## Follow a booking through the code
 
-> **Tip:** On mobile devices, the app automatically displays in phone layout!
+| Question | Where to look |
+| --- | --- |
+| What happens when a guest chooses a room? | [Room details](lib/screens/room_details_screen.dart) and [check-in](lib/screens/checkin_screen.dart) hold the guest-facing steps. |
+| How are older records handled? | [Booking](lib/models/booking.dart) reads legacy map fields and Firestore timestamps. Status parsing accepts both `cancelled` and `canceled`. |
+| How do screens stay current? | [BookingService](lib/services/booking_service.dart) reads and writes Firestore records. [BookingProvider](lib/providers/booking_provider.dart) listens for changes and groups stays by status for the UI. |
+| Where does the bill appear? | [Invoice details](lib/screens/invoice_details_screen.dart) presents the guest’s charges. |
 
-## Design System
+## Run the model tests
 
-| Element | Color |
-|---------|-------|
-| Primary Green | `#B2D732` |
-| Dark Background | `#0A0A0A` |
-| Card Background | `#1A1A1A` |
-| Border Color | `#2A2A2A` |
-| Text Grey | `#888888` |
-| Gold Accent | `#D4AF37` |
+The CI job uses Flutter 3.32.8. Use the repository root containing [pubspec.yaml](pubspec.yaml). The tests use fictional bookings in memory and require no Firebase project.
 
-## Features
-
-### User Authentication
-- Sign up and login functionality
-- Password recovery
-- Profile management
-
-### Profile Management
-- Personal information editing
-- Profile photo management
-- Saved payment methods
-- Saved addresses
-- Document storage
-- Emergency contacts
-
-### Booking Management
-- Room browsing and booking
-- Booking history
-- Check-in/Check-out management
-- Invoice generation
-- Payment processing
-
-### Membership System
-- Tiered membership levels (Bronze, Silver, Gold, Platinum)
-- Points system
-- Membership benefits tracking
-- Digital membership card
-
-### Services
-- Room service ordering
-- Housekeeping requests
-- Laundry service
-- Spa and wellness bookings
-- Business center services
-- Transportation services
-
-### Rewards and Promotions
-- Points earning and redemption
-- Coupon management
-- Special offers
-- Seasonal discounts
-
-## Getting Started
-
-### Prerequisites
-- Flutter SDK (>=3.0.0)
-- Dart SDK
-- Firebase account for backend services
-
-### Installation
-
-1. Clone the repository:
-```bash
-git clone https://github.com/yourusername/hotel_booking.git
-```
-
-2. Navigate to the project directory:
-```bash
-cd hotel_booking
-```
-
-3. Install dependencies:
-```bash
+```sh
+git clone https://github.com/callmeHeinHtet/hotelbookingtesting.git
+cd hotelbookingtesting
 flutter pub get
+flutter test
 ```
 
-4. Run the app:
-```bash
-flutter run
-```
+[Booking tests](test/booking_test.dart) cover a stay crossing a month boundary, legacy cancellation labels and invoice values after check-in.
 
-### Configuration
+## Run the web app locally
 
-1. Firebase Setup:
-   - Create a new Firebase project
-   - Add your `google-services.json` (Android) and `GoogleService-Info.plist` (iOS)
-   - Enable Authentication and Firestore in Firebase Console
+1. Set up a development Firebase project with email/password authentication and Cloud Firestore.
+2. Install the Firebase and FlutterFire CLIs and run `flutterfire configure` from the project root. Select your own development project and Web to generate local settings.
+3. Configure access for your development users. The checked-in [Firestore rules](firestore.rules) contain an expired test window. Review them before using a new database.
+4. Run `flutter run -d chrome`. Create a fictional guest in your own project, browse a room and check the booking history.
 
-2. Environment Variables:
-   - Copy `.env.example` to `.env`
-   - Fill in your API keys and configuration values
+The [app entry point](lib/main.dart) initializes Firebase and wires up Provider. The [docs](docs/) directory contains the compiled GitHub Pages build.
 
-## Project Structure
+## Design notes
 
-```
-lib/
-├── main.dart
-├── screens/
-│   ├── auth/
-│   ├── booking/
-│   ├── profile/
-│   └── services/
-├── providers/
-│   ├── user_provider.dart
-│   ├── coupon_provider.dart
-│   └── membership_provider.dart
-├── models/
-├── services/
-└── utils/
-```
+The original app pairs lime actions (`#B2D732`) with charcoal surfaces (`#0A0A0A`, `#1A1A1A` and `#2A2A2A`). It includes membership cards, offers and [guest services](lib/screens/services_screen.dart). STAY/ explores the same sign-up flow with a shorter form, larger type and a light background.
 
-## Dependencies
-
-- `firebase_auth`: ^5.5.0 - Firebase authentication
-- `firebase_core`: ^3.12.0 - Firebase core functionality
-- `provider`: ^6.1.1 - State management
-- `shared_preferences`: ^2.2.2 - Local data storage
-- `image_picker`: ^1.0.7 - Image selection
-- `intl`: ^0.18.1 - Internationalization and formatting
-- `share_plus`: ^7.2.1 - Content sharing
-- `hive`: ^2.2.3 - Local database
-
-## Features in Development
-
-- [ ] Room availability calendar
-- [ ] Real-time chat with hotel staff
-- [ ] Multi-language support
-- [ ] Virtual room tours
-- [ ] Integration with maps for location services
-- [ ] Advanced booking analytics
-- [ ] Social media sharing
-- [ ] Guest reviews and ratings
-
-## Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-- Flutter team for the amazing framework
-- Firebase for backend services
-- All contributors who have helped shape this project
+[MIT license](LICENSE)
