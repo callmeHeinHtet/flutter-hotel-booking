@@ -2,11 +2,11 @@
 
 A guest app for exploring rooms, reviewing a stay and checking in. The booking model keeps the room price, discounts, fees and final amount together as a reservation moves through its lifecycle.
 
-[Try STAY/](https://hotelbooking-95a05.web.app/) · [Open the original prototype](https://callmeheinhtet.github.io/hotelbookingtesting/) · [About the developer](https://heinhtetsoe.cc/)
+[Try STAY/](https://hotelbooking-95a05.web.app/) · [Open the original prototype](https://callmeheinhtet.github.io/flutter-hotel-booking/) · [About the developer](https://heinhtetsoe.cc/)
 
 | STAY/ showcase | Original Flutter prototype |
 | :---: | :---: |
-| [<img src="screenshots/stay.png" height="350" alt="STAY/ sign-up screen with email and password fields on cream paper">](https://hotelbooking-95a05.web.app/) | [<img src="screenshots/prototype.png" height="350" alt="Original Create Account screen with a dark background and lime accents">](https://callmeheinhtet.github.io/hotelbookingtesting/) |
+| [<img src="screenshots/stay.png" height="350" alt="STAY/ sign-up screen with email and password fields on cream paper">](https://hotelbooking-95a05.web.app/) | [<img src="screenshots/prototype.png" height="350" alt="Original Create Account screen with a dark background and lime accents">](https://callmeheinhtet.github.io/flutter-hotel-booking/) |
 
 This repository contains the **original dark prototype**. The light STAY/ redesign shown in my portfolio runs separately on Firebase Hosting. The screenshots compare the sign-up forms. Open either demo on a phone or use a narrow browser window to see the mobile layout.
 
@@ -26,8 +26,8 @@ This repository contains the **original dark prototype**. The light STAY/ redesi
 The CI job uses Flutter 3.32.8. Use the repository root containing [pubspec.yaml](pubspec.yaml). The tests use fictional bookings in memory and require no Firebase project.
 
 ```sh
-git clone https://github.com/callmeHeinHtet/hotelbookingtesting.git
-cd hotelbookingtesting
+git clone https://github.com/callmeHeinHtet/flutter-hotel-booking.git
+cd flutter-hotel-booking
 flutter pub get
 flutter test
 ```
@@ -41,7 +41,7 @@ flutter test
 3. Configure access for your development users. The checked-in [Firestore rules](firestore.rules) contain an expired test window. Review them before using a new database.
 4. Run `flutter run -d chrome`. Create a fictional guest in your own project, browse a room and check the booking history.
 
-The [app entry point](lib/main.dart) initializes Firebase and wires up Provider. The [docs](docs/) directory contains the compiled GitHub Pages build.
+The [app entry point](lib/main.dart) initializes Firebase and wires up Provider. The [docs](docs/) directory contains the compiled GitHub Pages build. Keep the [base URL](docs/index.html) relative (`./`) when publishing to a project subdirectory so the same build can load at either path.
 
 ## Design notes
 
